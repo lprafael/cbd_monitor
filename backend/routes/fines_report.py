@@ -882,7 +882,7 @@ def compute_fines_report_for_month(
         raise
 
 @router.post("")
-async def generate_fines_report(
+def generate_fines_report(
     request: FinesReportRequest,
     db: DatabaseConnection = Depends(get_db_connection)
 ):
@@ -906,7 +906,7 @@ async def generate_fines_report(
         cursor.close()
 
 @router.post("/cumulative")
-async def generate_cumulative_fines_report(
+def generate_cumulative_fines_report(
     request: FinesCumulativeRequest,
     db: DatabaseConnection = Depends(get_db_connection)
 ):

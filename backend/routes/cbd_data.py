@@ -404,7 +404,7 @@ def get_eot_info(db: DatabaseConnection, eot_ids: List[int]) -> Dict:
     return eots
 
 @router.post("", response_model=CBDDataResponse)
-async def get_cbd_data(
+def get_cbd_data(
     request: CBDDataRequest,
     db: DatabaseConnection = Depends(get_db_connection)
 ):
@@ -601,7 +601,7 @@ async def get_cbd_data(
 
 
 @router.get("/buses-por-hora/{fecha}")
-async def get_buses_por_hora(
+def get_buses_por_hora(
     fecha: date,
     eot_ids: Optional[List[int]] = Query(None),
     db: DatabaseConnection = Depends(get_db_connection)

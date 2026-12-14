@@ -105,7 +105,7 @@ def get_franja_name_for_hour(day_type: int, hour: int) -> str:
     return None # Period not covered by R290 (e.g. Madrugada)
 
 @router.post("", response_model=Verify290ResultV2)
-async def verify_290(
+def verify_290(
     request: Verify290Request,
     db: DatabaseConnection = Depends(get_db_connection)
 ):

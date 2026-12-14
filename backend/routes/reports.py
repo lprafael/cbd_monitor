@@ -29,7 +29,7 @@ def get_tipo_dia_id(fecha_obj: date, feriados_set: Optional[set] = None) -> int:
         return 5
 
 @router.post("/monthly-summary", response_model=MonthlyReportResponse)
-async def get_monthly_summary(
+def get_monthly_summary(
     request: MonthlyReportRequest,
     db: DatabaseConnection = Depends(get_db_connection)
 ):
@@ -186,7 +186,7 @@ async def get_monthly_summary(
 baseline_cache = {}
 
 @router.get("/system-ifo-baseline/{fecha}", response_model=SystemIFOResponse)
-async def get_system_ifo_baseline(fecha: date, db: DatabaseConnection = Depends(get_db_connection)):
+def get_system_ifo_baseline(fecha: date, db: DatabaseConnection = Depends(get_db_connection)):
     # Usar cache si ya se calculó para este mes anterior
     if fecha.month == 1:
         mes_ant, anio_ant = 12, fecha.year - 1
@@ -288,7 +288,7 @@ async def get_system_ifo_baseline(fecha: date, db: DatabaseConnection = Depends(
         cursor.close()
 
 @router.get("/parameters-summary/{fecha}", response_model=ParametersIFOResponse)
-async def get_parameters_summary(fecha: date, db: DatabaseConnection = Depends(get_db_connection)):
+def get_parameters_summary(fecha: date, db: DatabaseConnection = Depends(get_db_connection)):
     cursor = db.get_cursor()
     try:
         cursor.execute("""
@@ -324,7 +324,7 @@ async def get_parameters_summary(fecha: date, db: DatabaseConnection = Depends(g
         cursor.close()
 
 @router.get("/system-ifo-breakdown/{year}/{month}", response_model=SystemIFOBreakdownResponse)
-async def get_system_ifo_breakdown(
+def get_system_ifo_breakdown(
     year: int, 
     month: int, 
     db: DatabaseConnection = Depends(get_db_connection)
@@ -526,10 +526,10 @@ async def get_system_ifo_breakdown(
         cursor.close()
 
 @router.get("/advanced-daily-report/{fecha}", response_model=AdvancedDailyReportResponse)
-async def get_advanced_daily_report(fecha: date, db: DatabaseConnection = Depends(get_db_connection)):
+def get_advanced_daily_report(fecha: date, db: DatabaseConnection = Depends(get_db_connection)):
     cursor = db.get_cursor()
     try:
-        baseline = await get_system_ifo_baseline(fecha, db)
+        baseline = get_system_ifo_baseline(fecha, db)
         query_ranking = """
         SELECT e.id_eot_vmt_hex, e.eot_nombre, LEAST(AVG(h.ifo), 1.1) * 100 as ifo_dia
         FROM public.eots e JOIN control_metricas.ifo_historico h ON e.id_eot_vmt_hex = h.id_eot_vmt_hex
@@ -593,7 +593,7 @@ async def get_advanced_daily_report(fecha: date, db: DatabaseConnection = Depend
         cursor.close()
 
 @router.get("/eot-monthly-breakdown/{eot_id}/{year}/{month}")
-async def get_eot_monthly_breakdown(eot_id: str, year: int, month: int, db: DatabaseConnection = Depends(get_db_connection)):
+def get_eot_monthly_breakdown(eot_id: str, year: int, month: int, db: DatabaseConnection = Depends(get_db_connection)):
     cursor = db.get_cursor()
     try:
         _, last_day = calendar.monthrange(year, month)
@@ -671,7 +671,7 @@ async def get_eot_monthly_breakdown(eot_id: str, year: int, month: int, db: Data
         cursor.close()
 
 @router.get("/subsidy-breakdown/{year}/{month}")
-async def get_subsidy_breakdown(
+def get_subsidy_breakdown(
     year: int, 
     month: int, 
     db: DatabaseConnection = Depends(get_db_connection)
@@ -800,7 +800,7 @@ async def get_subsidy_breakdown(
         cursor.close()
 
 @router.get("/eot-subsidy-breakdown/{eot_id}/{year}/{month}")
-async def get_eot_subsidy_breakdown(eot_id: str, year: int, month: int, db: DatabaseConnection = Depends(get_db_connection)):
+def get_eot_subsidy_breakdown(eot_id: str, year: int, month: int, db: DatabaseConnection = Depends(get_db_connection)):
     cursor = db.get_cursor()
     try:
         _, last_day = calendar.monthrange(year, month)

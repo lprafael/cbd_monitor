@@ -8,7 +8,7 @@ from database.connection import DatabaseConnection, get_db_connection
 router = APIRouter(prefix="/api/tipo-dia", tags=["Tipo de Día"])
 
 @router.get("/{fecha}", response_model=TipoDiaResponse)
-async def get_tipo_dia(fecha: str, db: DatabaseConnection = Depends(get_db_connection)):
+def get_tipo_dia(fecha: str, db: DatabaseConnection = Depends(get_db_connection)):
     """
     Determinar el tipo de día basado en una fecha.
     

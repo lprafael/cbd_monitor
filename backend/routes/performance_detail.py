@@ -310,7 +310,7 @@ def get_factores_ajuste_acumulados(cursor, fecha: date) -> tuple:
 
 
 @router.post("/cbd", response_model=CBDDetailResponse)
-async def get_cbd_detail(
+def get_cbd_detail(
     request: CBDDetailRequest,
     db: DatabaseConnection = Depends(get_db_connection)
 ):
@@ -468,7 +468,7 @@ async def get_cbd_detail(
 
 
 @router.post("/ifo", response_model=IFODetailResponse)
-async def get_ifo_detail(
+def get_ifo_detail(
     request: IFODetailRequest,
     db: DatabaseConnection = Depends(get_db_connection)
 ):
@@ -683,7 +683,7 @@ async def get_ifo_detail(
     finally:
         cursor.close()
 @router.post("/send-email")
-async def send_performance_detail_email(
+def send_performance_detail_email(
     request: EmailDetailRequest,
     db: DatabaseConnection = Depends(get_db_connection)
 ):

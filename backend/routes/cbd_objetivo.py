@@ -48,7 +48,7 @@ def get_tipo_dia_and_franjas(cursor, fecha: date) -> tuple:
     return id_tipo_dia, tipo_dia, franjas
 
 @router.post("", response_model=CBDObjetivoResponse)
-async def get_cbd_objetivo_report(
+def get_cbd_objetivo_report(
     request: CBDObjetivoRequest,
     db: DatabaseConnection = Depends(get_db_connection)
 ):

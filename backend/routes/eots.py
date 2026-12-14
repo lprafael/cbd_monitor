@@ -8,7 +8,7 @@ from database.connection import DatabaseConnection, get_db_connection
 router = APIRouter(prefix="/api/eots", tags=["EOTs"])
 
 @router.get("", response_model=List[EOT])
-async def get_eots(db: DatabaseConnection = Depends(get_db_connection)):
+def get_eots(db: DatabaseConnection = Depends(get_db_connection)):
     """
     Obtener lista de todas las Empresas Operadoras de Transporte (EOTs).
     

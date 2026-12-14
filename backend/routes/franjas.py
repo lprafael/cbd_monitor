@@ -8,7 +8,7 @@ from database.connection import DatabaseConnection, get_db_connection
 router = APIRouter(prefix="/api/franjas", tags=["Franjas Operativas"])
 
 @router.get("/{id_tipo_dia}", response_model=List[FranjaOperativa])
-async def get_franjas_operativas(
+def get_franjas_operativas(
     id_tipo_dia: int,
     fecha: str = None,
     db: DatabaseConnection = Depends(get_db_connection)

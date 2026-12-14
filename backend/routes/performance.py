@@ -369,7 +369,7 @@ def get_estado_cumplimiento_ifo(ifo: float) -> str:
 
 
 @router.post("", response_model=PerformanceResponse)
-async def get_performance_data(
+def get_performance_data(
     request: PerformanceRequest,
     db: DatabaseConnection = Depends(get_db_connection)
 ):
@@ -587,7 +587,7 @@ def determinar_nivel_ifo(ifo: float) -> str:
 
 
 @router.post("/save-ifo", response_model=SaveIFOResponse)
-async def save_ifo_historico(
+def save_ifo_historico(
     request: SaveIFORequest,
     db: DatabaseConnection = Depends(get_db_connection)
 ):

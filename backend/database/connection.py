@@ -20,7 +20,12 @@ class DatabaseConnection:
                 port=settings.DB_PORT,
                 database=settings.DB_NAME,
                 user=settings.DB_USER,
-                password=settings.DB_PASSWORD
+                password=settings.DB_PASSWORD,
+                connect_timeout=10,
+                keepalives=1,
+                keepalives_idle=30,
+                keepalives_interval=10,
+                keepalives_count=3,
             )
             return self.connection
         except Exception as e:

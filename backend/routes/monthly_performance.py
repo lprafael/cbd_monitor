@@ -24,7 +24,7 @@ def get_previous_month(year: int, month: int):
     return year, month - 1
 
 @router.post("", response_model=MonthlyPerformanceResult)
-async def get_monthly_performance(
+def get_monthly_performance(
     request: MonthlyPerformanceRequest,
     db: DatabaseConnection = Depends(get_db_connection)
 ):

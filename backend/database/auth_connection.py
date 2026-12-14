@@ -21,6 +21,11 @@ class AuthDatabaseConnection:
                 database=settings.AUTH_DB_NAME,
                 user=settings.AUTH_DB_USER,
                 password=settings.AUTH_DB_PASSWORD,
+                connect_timeout=10,
+                keepalives=1,
+                keepalives_idle=30,
+                keepalives_interval=10,
+                keepalives_count=3,
             )
             return self.connection
         except Exception as e:
